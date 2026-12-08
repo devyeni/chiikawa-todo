@@ -715,6 +715,14 @@
   function renderCalendars(todayStr) {
     const legendEl = document.getElementById("calendarLegend");
     const showSchedule = isSharedJanuaryDash(activeTrack);
+    const customTarget =
+      activeTrack === "elec_eng"
+        ? state.targets.elec_eng
+        : activeTrack === "fire_eng"
+          ? state.targets.fire_eng
+          : activeTrack === "beauty"
+            ? state.beauty.targetDate
+            : "";
 
     legendEl.innerHTML = showSchedule
       ? `
@@ -724,7 +732,9 @@
         <span class="legend-item"><i class="dot dot-fire"></i>3단계(소방교육)</span>
         <span class="legend-item"><i class="dot dot-elec"></i>D-Day(전기시험)</span>
       `
-      : `<span class="legend-item"><i class="dot dot-today"></i>오늘 (아직 등록된 일정 없음)</span>`;
+      : customTarget
+        ? `<span class="legend-item"><i class="dot dot-today"></i>오늘</span><span class="legend-item"><i class="dot dot-elec"></i>목표일 (${customTarget})</span>`
+        : `<span class="legend-item"><i class="dot dot-today"></i>오늘 (아직 등록된 일정 없음)</span>`;
 
     const wrap = document.getElementById("calendarsWrap");
     const baseDate = new Date(2026, 11 + dashCalOffset, 1);
@@ -770,6 +780,9 @@
               classes.push("is-elec");
               title += " (D-Day: 전기기능사 필기 시험)";
             }
+          } else if (customTarget && ymd === customTarget) {
+            classes.push("is-elec");
+            title += " (목표일)";
           }
 
           if (ymd === todayStr) {
@@ -1813,6 +1826,10 @@
     });
     document.getElementById("dashCalNext").addEventListener("click", () => {
       dashCalOffset += 1;
+      renderCalendars(toLocalDateStr());
+    });
+    document.getElementById("dashCalToday").addEventListener("click", () => {
+      dashCalOffset = 0;
       renderCalendars(toLocalDateStr());
     });
     document.getElementById("weightCalPrev").addEventListener("click", () => {
