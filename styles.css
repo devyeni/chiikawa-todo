@@ -1523,12 +1523,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary); }
   font-size: 0.88rem;
 }
 
-/* Responsive */
-@media (max-width: 960px) {
-  .app-body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-  .left-sidebar { flex-direction: row; align-items: center; overflow-x: auto; overflow-y: hidden; }
-  .sidebar-tabs { flex-direction: row; }
-  .sidebar-divider {
+.sidebar-divider {
   font-size: 0.74rem;
   font-weight: 800;
   color: var(--text-muted);
@@ -1601,6 +1596,210 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary); }
   padding: 5px 8px;
 }
 
-.sidebar-footer { display: none; }
+/* Responsive: Tablet */
+@media (max-width: 960px) {
+  .app-body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .left-sidebar { flex-direction: row; align-items: center; overflow-x: auto; overflow-y: hidden; }
+  .sidebar-tabs { flex-direction: row; }
+  .sidebar-divider { display: none; }
+  .sidebar-footer { display: none; }
   .dash-split, .weekly-layout, .notes-layout, .timer-layout, .diet-split { grid-template-columns: 1fr; }
+}
+
+/* Mobile-Optimized App Layout (<= 768px) */
+@media (max-width: 768px) {
+  html, body {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    height: auto;
+    min-height: 100dvh;
+    padding: 10px 10px calc(76px + env(safe-area-inset-bottom));
+    gap: 10px;
+    overflow: visible;
+  }
+
+  .topbar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .mascot-avatar {
+    width: 46px;
+    height: 46px;
+    padding: 4px;
+  }
+
+  .brand h1 {
+    font-size: 0.95rem;
+    line-height: 1.25;
+  }
+
+  .brand-sub {
+    font-size: 0.74rem;
+  }
+
+  .topbar-actions .btn-sm {
+    padding: 4px 9px;
+    font-size: 0.74rem;
+  }
+
+  .btn-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 0.85rem;
+  }
+
+  /* Fixed Mobile Bottom Navigation Bar */
+  .nav-tabs {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background: var(--surface);
+    border-top: 2px solid var(--border);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(10px);
+  }
+
+  .nav-tab {
+    padding: 8px 4px;
+    font-size: 0.74rem;
+    border-radius: 12px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Compact Horizontal Track Switcher */
+  .left-sidebar {
+    padding: 8px 10px !important;
+    gap: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sidebar-title {
+    display: none;
+  }
+
+  .sidebar-tabs {
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+
+  .sidebar-tab {
+    padding: 7px 11px;
+    border-radius: 999px;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .st-icon {
+    font-size: 1rem;
+  }
+
+  .st-text strong {
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .st-text small {
+    display: none;
+  }
+
+  /* Natural Flow on Mobile */
+  .app-body,
+  .main-content,
+  .tab-panel.active,
+  .weekly-card,
+  .jar-card,
+  .notes-list-card,
+  .log-card,
+  .diet-input-card,
+  .diet-viz-card {
+    height: auto;
+    min-height: auto;
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .checklist-scroll,
+  .notes-grid,
+  .log-list,
+  .jar-phases-list,
+  .diet-scroll-list {
+    max-height: 340px;
+    overflow-y: auto;
+  }
+
+  .card {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .stat-value {
+    font-size: 1.08rem;
+  }
+
+  .dday-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .dday-number {
+    font-size: 1.65rem;
+  }
+
+  /* Put Potion Jar compactly on top in Checklist on mobile */
+  .jar-card {
+    order: -1;
+  }
+
+  .char-jar-wrap {
+    width: 150px;
+    height: 164px;
+  }
+
+  .jar-percent-overlay strong {
+    font-size: 1.35rem;
+  }
+
+  /* Timer Ring */
+  .timer-clock-wrap {
+    width: 176px;
+    height: 176px;
+  }
+
+  .timer-display {
+    font-size: 2.15rem;
+  }
+
+  /* Prevent iOS Safari zoom on input focus */
+  input, select, textarea {
+    font-size: 16px;
+  }
+
+  .data-cal-cell {
+    min-height: 40px;
+    padding: 4px 2px;
+  }
+
+  .data-cal-val {
+    font-size: 0.66rem;
+  }
 }
