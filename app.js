@@ -979,46 +979,80 @@
       px(20, 6, O); px(21, 6, C, 8, 1); px(29, 6, O);
       px(20, 7, O, 10, 1);
 
-      // Character Ears (y: 6..12)
+      // Character Ears (y: 2..11)
       if (track === "elec_eng") {
-        // Tall Usagi bunny ears
+        // Usagi: close-together tall bunny ears with pink inner stripe
         for (let y = 3; y <= 10; y++) {
-          px(17, y, O); px(18, y, pal.ear, 2, 1); px(20, y, O);
-          px(29, y, O); px(30, y, pal.ear, 2, 1); px(32, y, O);
+          px(20, y, O); px(21, y, pal.ear); px(22, y, P); px(23, y, pal.ear); px(24, y, O);
+          px(26, y, O); px(27, y, pal.ear); px(28, y, P); px(29, y, pal.ear); px(30, y, O);
         }
-        px(18, 2, O, 2, 1); px(30, 2, O, 2, 1);
+        px(21, 2, O, 3, 1); px(27, 2, O, 3, 1);
+      } else if (track === "fire_mgr") {
+        // Chiikawa: two tiny round bear ears
+        px(16, 8, O, 3, 1); px(15, 9, O); px(16, 9, W, 3, 1); px(19, 9, O); px(15, 10, O); px(16, 10, W, 3, 1);
+        px(31, 8, O, 3, 1); px(30, 9, O); px(31, 9, W, 3, 1); px(34, 9, O); px(31, 10, W, 3, 1); px(34, 10, O);
+      } else if (track === "fire_eng") {
+        // Rakko: small dark-brown side ears
+        px(10, 14, O, 3, 2); px(37, 14, O, 3, 2);
+      } else if (track === "beauty") {
+        // Momonga: big round ears with sky-blue inner
+        px(12, 7, O, 5, 1); px(11, 8, O); px(12, 8, W); px(13, 8, "#bae6fd", 3, 2); px(16, 8, W); px(17, 8, O);
+        px(11, 9, O); px(12, 9, W); px(16, 9, W); px(17, 9, O);
+        px(33, 7, O, 5, 1); px(32, 8, O); px(33, 8, W); px(34, 8, "#bae6fd", 3, 2); px(37, 8, W); px(38, 8, O);
+        px(32, 9, O); px(33, 9, W); px(37, 9, W); px(38, 9, O);
       } else {
-        // Left & Right Ears (Chiikawa round, Hachiware pointed, Momonga fluffy, Rakko small)
-        px(13, 8, O, 4, 1); px(12, 9, O); px(13, 9, pal.ear, 4, 1); px(17, 9, O);
-        px(11, 10, O); px(12, 10, pal.ear, 6, 1); px(18, 10, O);
-        px(11, 11, O); px(12, 11, pal.ear, 7, 1);
-
-        px(33, 8, O, 4, 1); px(32, 9, O); px(33, 9, pal.ear, 4, 1); px(37, 9, O);
-        px(31, 10, O); px(32, 10, pal.ear, 6, 1); px(38, 10, O);
-        px(31, 11, pal.ear, 7, 1); px(38, 11, O);
+        // Hachiware: pointed sky-blue cat ears
+        px(14, 7, O, 2, 1); px(13, 8, O); px(14, 8, pal.ear, 3, 1); px(17, 8, O);
+        px(12, 9, O); px(13, 9, pal.ear, 5, 1); px(18, 9, O);
+        px(11, 10, O); px(12, 10, pal.ear, 7, 1);
+        px(34, 7, O, 2, 1); px(33, 8, O); px(34, 8, pal.ear, 3, 1); px(37, 8, O);
+        px(32, 9, O); px(33, 9, pal.ear, 5, 1); px(38, 9, O);
+        px(31, 10, pal.ear, 7, 1); px(38, 10, O);
       }
 
       // Character Head (y: 10..26, x: 11..38)
-      px(17, 10, O, 16, 1);
+      if (track === "fire_eng") {
+        // Rakko dotted spiky outline
+        for (let x = 18; x <= 32; x += 3) px(x, 10, O);
+      } else {
+        px(17, 10, O, 16, 1);
+      }
       for (let y = 11; y <= 26; y++) {
         let lx = 11, rx = 38;
         if (y === 11 || y === 26) { lx = 13; rx = 36; }
         else if (y === 12 || y === 25) { lx = 12; rx = 37; }
-        px(lx - 1, y, O);
-        px(rx + 1, y, O);
+        if (track !== "fire_eng" || y % 2 === 1) {
+          px(lx - 1, y, O);
+          px(rx + 1, y, O);
+        }
         for (let x = lx; x <= rx; x++) {
           let fc = pal.face;
           if (track === "elec_craft") {
             if (y <= 14) fc = pal.bang;
             if (y === 15 && (x <= 18 || x >= 31)) fc = pal.bang;
-            if (y === 14 && (x >= 23 && x <= 26)) fc = pal.face; // V-parting bangs
+            if (y === 14 && (x >= 23 && x <= 26)) fc = pal.face;
           }
           px(x, y, fc);
         }
       }
 
-      // Eyebrow dots
-      px(19, 16, O); px(30, 16, O);
+      // Track-specific face details
+      if (track === "elec_eng") {
+        // Usagi arched eyebrows
+        px(16, 15, O, 3, 1); px(15, 16, O); px(19, 16, O);
+        px(31, 15, O, 3, 1); px(30, 16, O); px(34, 16, O);
+      } else if (track === "fire_mgr") {
+        // Chiikawa horizontal brows
+        px(18, 16, O, 3, 1); px(29, 16, O, 3, 1);
+      } else if (track === "fire_eng") {
+        // Rakko X scar + brows
+        const S = "#a68b6b";
+        px(14, 13, S); px(16, 13, S); px(15, 14, S); px(14, 15, S); px(16, 15, S);
+        px(19, 16, O, 2, 1); px(29, 16, O, 2, 1);
+      } else {
+        px(19, 16, O); px(30, 16, O);
+      }
+
       // Big 3x3 shiny pixel eyes
       px(17, 18, O, 3, 3); px(17, 18, W);
       px(30, 18, O, 3, 3); px(30, 18, W);
@@ -1026,7 +1060,11 @@
       px(13, 21, P, 4, 2);
       px(33, 21, P, 4, 2);
       // Nose & cute pixel mouth
-      px(24, 20, pal.nose, 2, 1);
+      if (track === "beauty") {
+        px(23, 19, "#bae6fd", 4, 2); // Momonga sky-blue nose
+      } else {
+        px(24, 20, pal.nose, 2, 1);
+      }
       px(23, 21, O); px(26, 21, O);
       px(24, 22, P, 2, 1);
       px(23, 22, O); px(26, 22, O);
