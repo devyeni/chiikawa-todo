@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-track="fire_mgr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>치이카와 합격 학습 허브 | 전기·소방</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Chiikawa Background Layer -->
+  <div class="bg-chiikawa" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="mascot-avatar" title="클릭하면 응원 메시지가 바뀌어요!">
+          <img id="profileAvatarImg" src="assets/profile-fire-mgr.png" alt="프로필 캐릭터" class="char-img-profile" />
+        </div>
+        <div>
+          <h1 id="brandTitle">치이카와와 함께하는 소방안전관리자 <span class="sparkle">✨</span></h1>
+          <p class="brand-sub" id="cheerMessage">으, 응…! 오늘도 조금씩 해보자…! ✨</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="주요 메뉴">
+        <button class="nav-tab active" data-tab="dashboard" id="navTabDash">🏠 대시보드</button>
+        <button class="nav-tab" data-tab="checklist" id="navTabCheck">📝 학습 체크리스트</button>
+        <button class="nav-tab" data-tab="notes" id="navTabNotes">📒 요약·오답노트</button>
+        <button class="nav-tab" data-tab="timer" id="navTabTimer">⏰ 타이머·로그</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="exportBtn" class="btn btn-ghost btn-sm" title="학습 데이터 JSON 백업">백업</button>
+        <label class="btn btn-ghost btn-sm" title="학습 데이터 불러오기">
+          복원
+          <input type="file" id="importInput" accept=".json" hidden />
+        </label>
+        <button id="themeToggle" class="btn btn-icon" aria-label="테마 전환" title="다크/라이트 모드">🌙</button>
+      </div>
+    </header>
+
+    <!-- App Body: Left Sidebar + Main Scrollable Content -->
+    <div class="app-body">
+      <aside class="left-sidebar card" aria-label="자격증 트랙 선택">
+        <div class="sidebar-title">🎯 자격증 선택</div>
+        <div class="sidebar-tabs" id="sidebarTrackTabs">
+          <button class="sidebar-tab active" data-track="fire_mgr">
+            <span class="st-icon">🔥</span>
+            <span class="st-text">
+              <strong>소방안전관리자</strong>
+              <small>2027.01.11 ~ 01.22 교육</small>
+            </span>
+          </button>
+          <button class="sidebar-tab" data-track="elec_craft">
+            <span class="st-icon">⚡</span>
+            <span class="st-text">
+              <strong>전기기능사</strong>
+              <small>2027.01.23 필기</small>
+            </span>
+          </button>
+          <button class="sidebar-tab" data-track="elec_eng">
+            <span class="st-icon">⚡</span>
+            <span class="st-text">
+              <strong>전기기사</strong>
+              <small>개인 목표 관리</small>
+            </span>
+          </button>
+          <button class="sidebar-tab" data-track="fire_eng">
+            <span class="st-icon">🔥</span>
+            <span class="st-text">
+              <strong>소방설비기사(전기)</strong>
+              <small>개인 목표 관리</small>
+            </span>
+          </button>
+          <div class="sidebar-divider">✨ 라이프 · 관리</div>
+          <button class="sidebar-tab" data-track="beauty">
+            <span class="st-icon">💜</span>
+            <span class="st-text">
+              <strong>예뻐지기</strong>
+              <small>다이어트 · 식단 · 운동</small>
+            </span>
+          </button>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-mini-status">
+            <span>현재 선택 트랙</span>
+            <strong id="sidebarActiveLabel">소방안전관리자</strong>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <!-- TAB 1: DASHBOARD -->
+        <section id="tab-dashboard" class="tab-panel active">
+          <!-- Track: basic (전기기능사 & 소방안전관리자) -->
+          <div id="dash-track-basic" class="dash-track-section">
+            <div class="dday-grid">
+              <article class="card dday-card accent-fire">
+                <div class="card-head">
+                  <span class="pill pill-fire">🔥 소방안전관리자 교육</span>
+                  <span class="date-label">2027.01.11 (월) ~ 01.22 (금)</span>
+                </div>
+                <div class="dday-body">
+                  <div class="dday-info">
+                    <div class="dday-number" id="dday-fire">D-00</div>
+                    <p class="dday-status" id="status-fire">교육 시작까지</p>
+                    <p class="dday-tip">교육 기간 중 저녁 시간은 전기기능사 기출 복습에 집중해요!</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card dday-card accent-elec">
+                <div class="card-head">
+                  <span class="pill pill-elec">⚡ 전기기능사 필기 시험</span>
+                  <span class="date-label">2027.01.23 (토)</span>
+                </div>
+                <div class="dday-body">
+                  <div class="dday-info">
+                    <div class="dday-number" id="dday-elec">D-00</div>
+                    <p class="dday-status" id="status-elec">시험일까지</p>
+                    <p class="dday-tip">교육 종료 바로 다음 날 시험! 1월 10일 전까지 이론·기출 1회독 목표!</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Track: elec_eng (전기기사) -->
+          <div id="dash-track-elec_eng" class="dash-track-section hidden">
+            <article class="card dday-card accent-primary">
+              <div class="card-head">
+                <span class="pill pill-pink">⚡ 전기기사 목표 일정</span>
+                <input type="date" id="targetDateElecEng" class="date-input-sm" aria-label="전기기사 목표일" />
+              </div>
+              <div class="dday-body">
+                <div class="dday-info">
+                  <div class="dday-number" id="dday-elec-eng">목표일 미정</div>
+                  <p class="dday-status" id="status-elec-eng">우측 상단에서 목표 시험일을 설정할 수 있어요.</p>
+                  <p class="dday-tip">전기기사 전용 체크리스트, 노트, 학습 로그가 분리되어 관리됩니다.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Track: fire_eng (소방설비기사(전기)) -->
+          <div id="dash-track-fire_eng" class="dash-track-section hidden">
+            <article class="card dday-card accent-primary">
+              <div class="card-head">
+                <span class="pill pill-pink">🔥 소방설비기사(전기) 목표 일정</span>
+                <input type="date" id="targetDateFireEng" class="date-input-sm" aria-label="소방설비기사 목표일" />
+              </div>
+              <div class="dday-body">
+                <div class="dday-info">
+                  <div class="dday-number" id="dday-fire-eng">목표일 미정</div>
+                  <p class="dday-status" id="status-fire-eng">우측 상단에서 목표 시험일을 설정할 수 있어요.</p>
+                  <p class="dday-tip">소방설비기사(전기) 전용 체크리스트, 노트, 학습 로그가 분리되어 관리됩니다.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Track: beauty (예뻐지기 - 다이어트 대시보드) -->
+          <div id="dash-track-beauty" class="dash-track-section hidden">
+            <div class="dday-grid">
+              <article class="card dday-card accent-primary">
+                <div class="card-head">
+                  <span class="pill pill-pink">💜 다이어트 목표 체중</span>
+                  <input type="date" id="beautyTargetDate" class="date-input-sm" aria-label="다이어트 목표일" />
+                </div>
+                <div class="beauty-inputs-row">
+                  <label>
+                    <span>현재 (kg)</span>
+                    <input type="number" id="beautyCurrentKg" step="0.1" min="30" max="200" placeholder="예: 58.0" />
+                  </label>
+                  <label>
+                    <span>목표 (kg)</span>
+                    <input type="number" id="beautyTargetKg" step="0.1" min="30" max="200" placeholder="예: 52.0" />
+                  </label>
+                </div>
+                <div class="dday-body" style="margin-top: 10px;">
+                  <div class="dday-info">
+                    <div class="dday-number" id="beautyRemainText">목표 설정하기</div>
+                    <p class="dday-status" id="beautyDdayText">현재·목표 체중과 목표일을 입력해 보세요 ✨</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card dday-card accent-primary">
+                <div class="card-head">
+                  <span class="pill pill-pink">💧 오늘의 물 마시기 (8잔 목표)</span>
+                  <span class="date-label" id="waterCountLabel">0 / 8잔</span>
+                </div>
+                <div class="water-cups" id="waterCups"></div>
+                <p class="dday-tip" style="margin-top: 8px;">물방울을 클릭해 오늘 마신 물 잔 수를 기록하세요!</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="stats-grid">
+            <div class="card stat-card">
+              <span class="stat-label" id="statLabel1">📊 전체 계획 달성률</span>
+              <strong class="stat-value" id="stat-overall-pct">0%</strong>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-label" id="statLabel2">✅ 이번 주 달성</span>
+              <strong class="stat-value" id="stat-total-progress">0 / 0</strong>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-label" id="statLabel3">⏱️ 오늘 공부 시간</span>
+              <strong class="stat-value" id="stat-today-time">0분</strong>
+            </div>
+            <div class="card stat-card">
+              <span class="stat-label" id="statLabel4">📚 누적 공부 시간</span>
+              <strong class="stat-value" id="stat-total-time">0시간 0분</strong>
+            </div>
+          </div>
+
+          <!-- Calendar + Roadmap -->
+          <div class="dash-split">
+            <article class="card">
+              <div class="section-head">
+                <h2>📅 2026.12 ~ 2027.01 캘린더</h2>
+                <div class="calendar-legend" id="calendarLegend"></div>
+              </div>
+              <div class="calendars-wrap" id="calendarsWrap"></div>
+            </article>
+
+            <article class="card">
+              <div class="section-head">
+                <h2 id="roadmapHeading">🗺️ 단계별 합격 로드맵</h2>
+              </div>
+              <ul class="roadmap-list" id="roadmapList"></ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- TAB 2: MASTER + WEEKLY CHECKLIST (STUDY) / WEIGHT TRACKING (BEAUTY) -->
+        <section id="tab-checklist" class="tab-panel">
+          <!-- Study View -->
+          <div id="checklist-study-view" class="weekly-layout">
+            <!-- Left: Master Stages & Weekly Filter -->
+            <section class="card weekly-card">
+              <div class="section-head">
+                <div>
+                  <h2 id="checklistHeading">📝 합격 체크리스트</h2>
+                  <p class="section-sub" id="weekRangeLabel">큰 틀을 세우고 이번 주 할 일만 골라 집중하세요!</p>
+                </div>
+                <div class="filter-group" id="checklistViewToggle">
+                  <button class="chip active" data-view="week">📅 이번 주 할 일</button>
+                  <button class="chip" data-view="all">📋 전체 마스터 리스트</button>
+                </div>
+              </div>
+
+              <form id="addStageForm" class="inline-form stage-add-form">
+                <input type="text" id="newStageTitle" placeholder="새 큰 틀 추가 (예: 4단계 · 최종 오답 복습)" required />
+                <button type="submit" class="btn btn-ghost btn-sm">+ 큰 틀 추가</button>
+              </form>
+
+              <form id="addCheckForm" class="inline-form">
+                <select id="newCheckStage" aria-label="큰 틀 선택"></select>
+                <input type="text" id="newCheckText" placeholder="세부 목표 입력 (예: 전기이론 1~3장 정독)" required />
+                <label class="inline-check-opt" title="체크하면 '이번 주 할 일'에도 바로 표시됩니다">
+                  <input type="checkbox" id="newCheckThisWeek" checked />
+                  <span>이번 주</span>
+                </label>
+                <button type="submit" class="btn btn-primary">추가 ✨</button>
+              </form>
+
+              <div id="checklistContainer" class="checklist-scroll stage-groups"></div>
+            </section>
+
+            <!-- Right: Character-Shaped Sparkling Potion Jar -->
+            <aside class="card jar-card" id="jarCard">
+              <div class="jar-head">
+                <span class="pill pill-pink" id="jarTrackBadge">전체 달성률</span>
+                <span class="jar-week-tag" id="jarWeekCount">이번 주 0 / 0</span>
+              </div>
+
+              <div class="char-jar-wrap" id="charJarWrap">
+                <svg class="char-jar-svg" id="charJarSvg" viewBox="0 0 200 220" aria-label="캐릭터 모양 반짝이 물약 게이지">
+                  <defs>
+                    <clipPath id="charBottleClip">
+                      <path id="charBottleClipPath" d="" />
+                    </clipPath>
+                    <linearGradient id="potionGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.72" />
+                      <stop offset="100%" stop-color="var(--primary)" stop-opacity="0.98" />
+                    </linearGradient>
+                  </defs>
+                  <path id="charBottleBg" class="bottle-bg" d="" />
+                  <g clip-path="url(#charBottleClip)">
+                    <rect id="jarLiquidRect" x="0" y="210" width="200" height="0" fill="url(#potionGrad)" class="potion-rect" />
+                    <ellipse id="jarWaveEllipse" cx="100" cy="210" rx="95" ry="7" fill="rgba(255,255,255,0.45)" class="potion-wave" />
+                    <g id="jarSparkles" class="potion-sparkles">
+                      <text x="58" y="175" font-size="13" fill="#fff">✦</text>
+                      <text x="132" y="160" font-size="11" fill="#fff">★</text>
+                      <text x="95" y="140" font-size="14" fill="#fff">✦</text>
+                      <text x="68" y="115" font-size="10" fill="#fff">✧</text>
+                      <text x="128" y="105" font-size="13" fill="#fff">✦</text>
+                      <circle cx="82" cy="182" r="3.5" fill="rgba(255,255,255,0.65)" />
+                      <circle cx="118" cy="172" r="2.8" fill="rgba(255,255,255,0.65)" />
+                      <circle cx="104" cy="150" r="3" fill="rgba(255,255,255,0.55)" />
+                    </g>
+                  </g>
+                  <path d="M52 108 Q44 138 54 168" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="5" stroke-linecap="round" />
+                  <path id="charBottleOutline" class="bottle-outline" d="" />
+                  <rect id="jarCork" x="80" y="12" width="40" height="14" rx="5" fill="#e6b88a" stroke="#4a3b3b" stroke-width="3" />
+                </svg>
+
+                <div class="jar-percent-overlay">
+                  <strong id="jarPercentText">0%</strong>
+                  <span id="jarCountText">0 / 0 완료</span>
+                </div>
+
+                <div class="jar-complete-badge hidden" id="jarCompleteBadge">✨ 100% 완성! 🎉</div>
+              </div>
+
+              <p class="jar-message" id="jarMessage">으, 응…! 아직 0%지만 같이 시작해보자…! ✨</p>
+
+              <div class="jar-phases-head">
+                <strong>단계별 진행 현황</strong>
+              </div>
+              <ul class="jar-phases-list" id="jarPhasesList"></ul>
+            </aside>
+          </div>
+
+          <!-- Beauty View: 공복 체중 트래킹 -->
+          <div id="checklist-beauty-view" class="diet-split hidden">
+            <aside class="card diet-input-card">
+              <h2>⚖️ 매일 아침 공복 체중 기록</h2>
+              <p class="section-sub">아침 공복에 잰 체중을 기록하면 오른쪽 캘린더와 그래프에 자동 반영돼요.</p>
+              <form id="weightLogForm" class="stack-form" style="margin-top: 12px;">
+                <label>
+                  <span>날짜</span>
+                  <input type="date" id="weightDateInput" required />
+                </label>
+                <label>
+                  <span>공복 체중 (kg)</span>
+                  <input type="number" id="weightKgInput" step="0.1" min="30" max="200" placeholder="예: 56.4" required />
+                </label>
+                <button type="submit" class="btn btn-primary full-width-btn">공복 체중 저장 💜</button>
+              </form>
+              <div class="diet-list-head">
+                <strong>최근 체중 기록</strong>
+                <span id="weightCountLabel">0건</span>
+              </div>
+              <div id="weightLogList" class="diet-scroll-list"></div>
+            </aside>
+
+            <section class="card diet-viz-card">
+              <div class="section-head">
+                <h2 id="weightCalTitle">📅 이번 달 공복 체중 캘린더</h2>
+                <span class="section-sub" id="weightAvgLabel">평균 - kg</span>
+              </div>
+              <div id="weightCalendarGrid" class="month-data-cal"></div>
+              <div class="chart-box">
+                <div class="chart-head">
+                  <strong>📈 체중 변화 그래프</strong>
+                  <span id="weightRangeText">기록이 쌓이면 추이가 표시돼요</span>
+                </div>
+                <svg id="weightChartSvg" class="diet-chart-svg" viewBox="0 0 460 130" preserveAspectRatio="none"></svg>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- TAB 3: NOTES (STUDY) / DIET CALORIES (BEAUTY) -->
+        <section id="tab-notes" class="tab-panel">
+          <!-- Study View -->
+          <div id="notes-study-view" class="notes-layout">
+            <aside class="card notes-editor-card">
+              <h2 id="noteFormTitle">📒 새 요약 · 오답노트 작성</h2>
+              <form id="noteForm" class="stack-form">
+                <input type="hidden" id="noteEditId" />
+                <label>
+                  <span>유형</span>
+                  <select id="noteType">
+                    <option value="요약노트">요약노트</option>
+                    <option value="오답노트">오답노트</option>
+                    <option value="암기공식">암기공식</option>
+                  </select>
+                </label>
+                <label>
+                  <span>제목</span>
+                  <input type="text" id="noteTitle" placeholder="예: 3상 Y결선 vs Δ결선 관계식" required />
+                </label>
+                <label>
+                  <span>내용</span>
+                  <textarea id="noteContent" rows="7" placeholder="핵심 개념, 틀린 이유, 암기 팁 등을 자유롭게 적으세요." required></textarea>
+                </label>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="noteSubmitBtn">노트 저장</button>
+                  <button type="button" class="btn btn-ghost hidden" id="noteCancelBtn">취소</button>
+                </div>
+              </form>
+            </aside>
+
+            <section class="card notes-list-card">
+              <div class="section-head">
+                <h2>저장된 노트</h2>
+                <div class="notes-controls">
+                  <input type="search" id="noteSearch" placeholder="제목·내용 검색..." />
+                  <select id="noteTypeFilter" aria-label="유형 필터">
+                    <option value="all">전체 유형</option>
+                    <option value="요약노트">요약노트</option>
+                    <option value="오답노트">오답노트</option>
+                    <option value="암기공식">암기공식</option>
+                  </select>
+                </div>
+              </div>
+              <div id="notesList" class="notes-grid"></div>
+            </section>
+          </div>
+
+          <!-- Beauty View: 식단 & 칼로리 -->
+          <div id="notes-beauty-view" class="diet-split hidden">
+            <aside class="card diet-input-card">
+              <div class="section-head" style="margin-bottom: 8px;">
+                <h2>🥗 오늘의 식단 기록</h2>
+                <button type="button" id="toggleBreakfastBtn" class="btn btn-ghost btn-sm">+ 아침 추가</button>
+              </div>
+              <form id="dietMealForm" class="stack-form">
+                <label>
+                  <span>날짜</span>
+                  <input type="date" id="mealDateInput" required />
+                </label>
+
+                <div id="breakfastFields" class="meal-group hidden">
+                  <span class="meal-label">🌅 아침 (선택)</span>
+                  <div class="meal-row">
+                    <input type="text" id="mealBreakfastMenu" placeholder="예: 그릭요거트 + 블루베리" />
+                    <input type="number" id="mealBreakfastKcal" min="0" max="3000" placeholder="kcal" />
+                  </div>
+                </div>
+
+                <div class="meal-group">
+                  <span class="meal-label">☀️ 점심</span>
+                  <div class="meal-row">
+                    <input type="text" id="mealLunchMenu" placeholder="예: 닭가슴살 샐러드 + 고구마 1개" />
+                    <input type="number" id="mealLunchKcal" min="0" max="3000" placeholder="kcal" />
+                  </div>
+                </div>
+
+                <div class="meal-group">
+                  <span class="meal-label">🌙 저녁</span>
+                  <div class="meal-row">
+                    <input type="text" id="mealDinnerMenu" placeholder="예: 현미밥 반공기 + 두부구이" />
+                    <input type="number" id="mealDinnerKcal" min="0" max="3000" placeholder="kcal" />
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary full-width-btn">식단 저장 💜</button>
+              </form>
+
+              <div class="diet-list-head">
+                <strong>최근 식단 기록</strong>
+                <span id="mealCountLabel">0일</span>
+              </div>
+              <div id="mealLogList" class="diet-scroll-list"></div>
+            </aside>
+
+            <section class="card diet-viz-card">
+              <div class="section-head">
+                <h2 id="mealCalTitle">📅 이번 달 칼로리 캘린더</h2>
+                <span class="section-sub" id="mealAvgLabel">일평균 - kcal</span>
+              </div>
+              <div id="mealCalendarGrid" class="month-data-cal"></div>
+              <div class="chart-box">
+                <div class="chart-head">
+                  <strong>📊 일별 칼로리 그래프</strong>
+                  <span id="mealRangeText">기록한 날의 총 칼로리를 비교해요</span>
+                </div>
+                <svg id="mealChartSvg" class="diet-chart-svg" viewBox="0 0 460 130" preserveAspectRatio="none"></svg>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- TAB 4: TIMER & LOG (STUDY) / WEEKLY WORKOUT CHECKLIST (BEAUTY) -->
+        <section id="tab-timer" class="tab-panel">
+          <!-- Study View -->
+          <div id="timer-study-view" class="timer-layout">
+            <article class="card timer-card">
+              <h2 id="timerHeading">⏰ 집중 공부 타이머</h2>
+              <div class="timer-presets">
+                <button class="chip active" data-minutes="25">25분 뽀모도로</button>
+                <button class="chip" data-minutes="50">50분 집중</button>
+                <button class="chip" data-minutes="10">10분 짧은복습</button>
+              </div>
+              <div class="timer-clock-wrap">
+                <svg class="timer-ring" viewBox="0 0 220 220" aria-hidden="true">
+                  <circle class="timer-ring-bg" cx="110" cy="110" r="94" />
+                  <circle class="timer-ring-progress" id="timerRingProgress" cx="110" cy="110" r="94" />
+                </svg>
+                <div class="timer-clock-center">
+                  <div class="timer-display" id="timerDisplay">25:00</div>
+                  <span class="timer-sub-pct" id="timerPctLabel">0% 진행</span>
+                </div>
+              </div>
+              <div class="timer-controls-wrap">
+                <div class="timer-controls-row">
+                  <button id="timerStartBtn" class="btn btn-primary">시작</button>
+                  <button id="timerPauseBtn" class="btn btn-ghost" disabled>일시정지</button>
+                  <button id="timerResetBtn" class="btn btn-ghost">초기화</button>
+                </div>
+                <button id="timerSaveBtn" class="btn btn-primary full-width-btn">기록 저장</button>
+              </div>
+              <p class="timer-hint" id="timerHint">현재 선택된 자격증 트랙으로 학습 기록이 저장됩니다.</p>
+            </article>
+
+            <article class="card log-card">
+              <div class="section-head">
+                <h2 id="logHeading">📖 일일 학습 기록</h2>
+                <span class="section-sub" id="logSummaryText">총 0건</span>
+              </div>
+
+              <form id="manualLogForm" class="inline-form">
+                <input type="date" id="logDate" required />
+                <input type="number" id="logMinutes" min="1" max="720" placeholder="분" required style="max-width: 90px;" />
+                <input type="text" id="logMemo" placeholder="학습 내용 메모 (예: 변압기 단원 복습)" required />
+                <button type="submit" class="btn btn-primary">기록 추가</button>
+              </form>
+
+              <div id="studyLogsList" class="log-list"></div>
+            </article>
+          </div>
+
+          <!-- Beauty View: 주간 운동 목표 체크리스트 (유산소 / 근력) -->
+          <div id="timer-beauty-view" class="diet-split hidden">
+            <aside class="card diet-input-card">
+              <div class="section-head" style="margin-bottom: 8px;">
+                <h2>🏃 이번 주 운동 기록</h2>
+                <label class="workout-goal-picker">
+                  <span>주 목표</span>
+                  <select id="workoutWeeklyGoal">
+                    <option value="3">주 3회</option>
+                    <option value="4" selected>주 4회</option>
+                    <option value="5">주 5회</option>
+                    <option value="6">주 6회</option>
+                    <option value="7">매일 7회</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="workout-slots-box">
+                <div class="mini-progress-label">
+                  <span>이번 주 목표 달성 체크</span>
+                  <strong id="workoutGoalStatus">0 / 4회</strong>
+                </div>
+                <div id="workoutSlots" class="workout-slots"></div>
+              </div>
+
+              <form id="workoutForm" class="stack-form" style="margin-top: 12px;">
+                <label>
+                  <span>날짜</span>
+                  <input type="date" id="workoutDateInput" required />
+                </label>
+                <div class="workout-type-toggle" id="workoutTypeToggle">
+                  <button type="button" class="chip active" data-wtype="유산소">🏃 유산소</button>
+                  <button type="button" class="chip" data-wtype="근력">💪 근력</button>
+                </div>
+                <label>
+                  <span>운동 내용</span>
+                  <input type="text" id="workoutMemoInput" placeholder="예: 러닝머신 35분 / 스쿼트·플랭크 3세트" required />
+                </label>
+                <button type="submit" class="btn btn-primary full-width-btn">운동 완료 체크 💜</button>
+              </form>
+            </aside>
+
+            <section class="card diet-viz-card">
+              <div class="section-head">
+                <h2>📋 이번 주 운동 완료 리스트</h2>
+                <span class="section-sub" id="workoutSummaryText">유산소 0회 · 근력 0회</span>
+              </div>
+              <div id="workoutLogList" class="diet-scroll-list" style="max-height: none; flex: 1;"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
