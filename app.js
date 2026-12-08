@@ -867,7 +867,140 @@
     }
   }
 
-  // --- Master + Weekly Checklist & Cream-Soda Glass Progress ---
+  // --- Master + Weekly Checklist & Unified Pixel-Art Cream-Soda Glass ---
+  function renderPixelSoda(pct, track, isComplete) {
+    const svg = document.getElementById("pixelSodaSvg");
+    if (!svg) return;
+
+    const THEME_SODA = {
+      fire_mgr: { dark: "#ff5c8a", mid: "#ff8fb1", light: "#ffc2d4", ear: "#ffffff", bang: "#ffffff", face: "#ffffff", nose: "#334155" },
+      elec_craft: { dark: "#0284c7", mid: "#38bdf8", light: "#bae6fd", ear: "#7dd3fc", bang: "#7dd3fc", face: "#ffffff", nose: "#334155" },
+      elec_eng: { dark: "#ca8a04", mid: "#facc15", light: "#fef08a", ear: "#fef08a", bang: "#fef08a", face: "#fef9c3", nose: "#334155" },
+      fire_eng: { dark: "#4d7c0f", mid: "#84cc16", light: "#d9f99d", ear: "#d6b89c", bang: "#e8d5c4", face: "#f5ebe0", nose: "#334155" },
+      beauty: { dark: "#7c3aed", mid: "#a78bfa", light: "#ddd6fe", ear: "#ffffff", bang: "#ffffff", face: "#ffffff", nose: "#7dd3fc" },
+    };
+    const pal = THEME_SODA[track] || THEME_SODA.fire_mgr;
+    const O = "#2c3e55"; // Pixel outline
+    const W = "#ffffff";
+    const P = "#fda4af"; // Blush pink
+    const R = "#ef4444"; // Cherry red
+    const C = "#fef3c7"; // Cream / Wafer light
+    const Y = "#fcd34d"; // Wafer gold
+
+    const rects = [];
+    const px = (x, y, fill, w = 1, h = 1) =>
+      rects.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" />`);
+
+    // 1. Pixel Glass Cup (y: 19..44)
+    // Top rim
+    px(9, 19, O, 18, 1);
+    px(9, 20, W, 18, 1);
+    // Glass interior rows (y: 21..37)
+    const rowBounds = [
+      [8, 27], [8, 27], [8, 27], [8, 27], [9, 26], [9, 26], [9, 26], [9, 26],
+      [9, 26], [10, 25], [10, 25], [10, 25], [11, 24], [11, 24], [12, 23], [13, 22], [14, 21]
+    ];
+    const fillStartY = Math.round(38 - (pct / 100) * 17);
+
+    rowBounds.forEach(([lx, rx], idx) => {
+      const y = 21 + idx;
+      px(lx - 1, y, O);
+      px(rx + 1, y, O);
+      for (let x = lx; x <= rx; x++) {
+        if (y >= fillStartY) {
+          // Soda gradient + pixel highlight
+          let col = pal.mid;
+          if (y <= fillStartY + 1 || (x >= lx + 1 && x <= lx + 2 && y < 34)) col = pal.light;
+          if (y >= 33 || x >= rx - 2) col = pal.dark;
+          px(x, y, col);
+        } else {
+          px(x, y, "rgba(255,255,255,0.72)");
+        }
+      }
+    });
+
+    // Floating pixel sparkles inside filled soda
+    const sparkles = [
+      [13, 26], [22, 25], [17, 29], [12, 32], [21, 33], [16, 35]
+    ];
+    sparkles.forEach(([sx, sy]) => {
+      if (sy >= fillStartY + 1) px(sx, sy, W);
+    });
+
+    // Glass bottom & stem & base (y: 38..44)
+    px(14, 38, O, 8, 1);
+    px(16, 39, O); px(17, 39, W, 2, 1); px(19, 39, O);
+    px(16, 40, O); px(17, 40, pal.light, 2, 1); px(19, 40, O);
+    px(16, 41, O); px(17, 41, W, 2, 1); px(19, 41, O);
+    px(13, 42, O, 10, 1);
+    px(11, 43, O); px(12, 43, W, 12, 1); px(24, 43, O);
+    px(11, 44, O, 14, 1);
+
+    // 2. 100% Complete Pixel Character + Cherry + Wafers + Straw (y: 1..20)
+    if (isComplete) {
+      // Wafers on left
+      for (let i = 0; i < 6; i++) {
+        px(4 + Math.floor(i / 2), 11 + i, O);
+        px(5 + Math.floor(i / 2), 11 + i, i % 2 === 0 ? Y : C, 2, 1);
+      }
+      // Striped straw on right
+      px(27, 7, O, 3, 1);
+      px(26, 8, P, 2, 1); px(28, 8, O);
+      px(26, 9, W, 2, 1);
+      px(25, 10, P, 2, 1);
+      px(25, 11, W, 2, 1);
+      px(28, 7, P); px(30, 8, O); px(30, 9, P); px(30, 10, W);
+
+      // Cherry & cream on top (y: 1..6)
+      px(17, 1, O, 2, 1);
+      px(16, 2, O); px(17, 2, R, 2, 1); px(19, 2, O);
+      px(16, 3, O); px(17, 3, R, 2, 1); px(19, 3, O);
+      px(15, 4, O); px(16, 4, C, 4, 1); px(20, 4, O);
+      px(14, 5, O); px(15, 5, W, 6, 1); px(21, 5, O);
+
+      // Character Ears (y: 5..9)
+      if (track === "elec_eng") {
+        // Tall Usagi bunny ears
+        px(13, 3, O, 2, 1); px(13, 4, pal.ear, 2, 1); px(13, 5, pal.ear, 2, 1); px(13, 6, pal.ear, 2, 1); px(12, 4, O, 1, 3); px(15, 4, O, 1, 3);
+        px(21, 3, O, 2, 1); px(21, 4, pal.ear, 2, 1); px(21, 5, pal.ear, 2, 1); px(21, 6, pal.ear, 2, 1); px(20, 4, O, 1, 3); px(23, 4, O, 1, 3);
+      } else {
+        // Rounded/Pointed ears for Chiikawa / Hachiware / Rakko / Momonga
+        px(11, 6, O, 3, 1); px(10, 7, O); px(11, 7, pal.ear, 3, 1); px(14, 7, O);
+        px(22, 6, O, 3, 1); px(21, 7, O); px(22, 7, pal.ear, 3, 1); px(25, 7, O);
+      }
+
+      // Character Head (y: 8..19, x: 9..26)
+      px(12, 8, O, 12, 1);
+      for (let y = 9; y <= 18; y++) {
+        const lx = y === 9 || y === 18 ? 10 : 9;
+        const rx = y === 9 || y === 18 ? 25 : 26;
+        px(lx - 1, y, O);
+        px(rx + 1, y, O);
+        for (let x = lx; x <= rx; x++) {
+          let fc = pal.face;
+          if (y <= 11 && track === "elec_craft") fc = pal.bang;
+          if (y === 10 && track === "elec_craft" && (x === 17 || x === 18)) fc = pal.bang;
+          px(x, y, fc);
+        }
+      }
+      // Hachiware V bangs
+      if (track === "elec_craft") {
+        px(14, 12, pal.bang, 2, 1); px(20, 12, pal.bang, 2, 1);
+      }
+      // Eyes, Blush, Nose/Mouth
+      px(13, 13, O, 2, 2);
+      px(21, 13, O, 2, 2);
+      px(13, 13, W); px(21, 13, W); // Eye shine
+      px(11, 15, P, 2, 2);
+      px(23, 15, P, 2, 2);
+      px(17, 15, pal.nose, 2, 1);
+      px(16, 16, O); px(17, 16, P, 2, 1); px(19, 16, O);
+      px(17, 17, O, 2, 1);
+    }
+
+    svg.innerHTML = rects.join("");
+  }
+
   function renderProgressJar() {
     const cfg = CHARACTER_CONFIG[activeTrack] || CHARACTER_CONFIG.fire_mgr;
     const stages = state.stages.filter((s) => s.track === activeTrack);
@@ -877,32 +1010,12 @@
     const pct = totalCount === 0 ? 0 : Math.round((doneCount / totalCount) * 100);
     const isComplete = totalCount > 0 && pct === 100;
 
-    // Animate cream-soda liquid inside glass (y: 182 -> 62, height: 0 -> 120)
-    const maxH = 120;
-    const fillH = Math.round((pct / 100) * maxH);
-    const liquidY = 182 - fillH;
-    const rectEl = document.getElementById("jarLiquidRect");
-    const waveEl = document.getElementById("jarWaveEllipse");
-    if (rectEl) {
-      rectEl.setAttribute("y", String(liquidY));
-      rectEl.setAttribute("height", String(fillH));
-    }
-    if (waveEl) {
-      waveEl.setAttribute("cy", String(liquidY));
-      waveEl.style.opacity = pct > 0 && pct < 100 ? "1" : "0";
-    }
+    renderPixelSoda(pct, activeTrack, isComplete);
 
     const wrapEl = document.getElementById("charJarWrap");
     const completeBadge = document.getElementById("jarCompleteBadge");
-    const topperEl = document.getElementById("sodaTopper");
-    const topperImg = document.getElementById("sodaTopperImg");
-    if (topperImg && TRACK_PROFILES[activeTrack]) {
-      topperImg.src = TRACK_PROFILES[activeTrack];
-      topperImg.alt = `${cfg.name} 완성!`;
-    }
     wrapEl?.classList.toggle("is-complete", isComplete);
     completeBadge?.classList.toggle("hidden", !isComplete);
-    topperEl?.classList.toggle("hidden", !isComplete);
 
     document.getElementById("jarTrackBadge").textContent = `${cfg.name} 소다 게이지`;
     document.getElementById("jarPercentText").textContent = `${pct}%`;
