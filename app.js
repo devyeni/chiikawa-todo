@@ -896,6 +896,7 @@
     const completeBadge = document.getElementById("jarCompleteBadge");
     const topperEl = document.getElementById("sodaTopper");
     const topperImg = document.getElementById("sodaTopperImg");
+    const rimEl = document.getElementById("sodaRimEllipse");
     if (topperImg && TRACK_PROFILES[activeTrack]) {
       topperImg.src = TRACK_PROFILES[activeTrack];
       topperImg.alt = `${cfg.name} 완성!`;
@@ -903,6 +904,7 @@
     wrapEl?.classList.toggle("is-complete", isComplete);
     completeBadge?.classList.toggle("hidden", !isComplete);
     topperEl?.classList.toggle("hidden", !isComplete);
+    if (rimEl) rimEl.style.opacity = isComplete ? "0" : "1";
 
     document.getElementById("jarTrackBadge").textContent = `${cfg.name} 소다 게이지`;
     document.getElementById("jarPercentText").textContent = `${pct}%`;
