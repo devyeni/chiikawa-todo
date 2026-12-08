@@ -1043,7 +1043,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary); }
 
 .soda-topper {
   position: absolute;
-  top: -18px;
+  top: -10px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 4;
@@ -1060,17 +1060,38 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary); }
 }
 
 .soda-strawberry {
-  font-size: 1.55rem;
+  font-size: 1.5rem;
   line-height: 1;
-  margin-bottom: -14px;
+  margin-bottom: -10px;
   z-index: 3;
 }
 
+.soda-face-bg {
+  width: 108px;
+  height: 104px;
+  border-radius: 50% 50% 42% 42%;
+  background: #ffffff;
+  border: 3px solid #6b5b6b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+[data-track="elec_eng"] .soda-face-bg {
+  background: #fef9c3;
+}
+
+[data-track="fire_eng"] .soda-face-bg {
+  background: #f5ebe0;
+}
+
 .soda-topper-img {
-  width: 118px;
-  height: 118px;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.1));
 }
 
 .char-jar-svg {
@@ -1745,19 +1766,19 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary); }
   }
 
   .stage-add-form {
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 6px;
   }
 
   .stage-add-form input[type="text"] {
-    flex: 1 1 auto;
-    width: auto;
+    width: 100%;
+    min-width: 0 !important;
   }
 
   .stage-add-form button {
     width: auto !important;
-    flex: 0 0 auto;
     white-space: nowrap;
     padding: 9px 12px;
   }
@@ -1945,9 +1966,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary); }
     line-height: 1.4;
   }
 
-  .soda-topper-img {
-    width: 100px;
-    height: 100px;
+  .soda-face-bg {
+    width: 92px;
+    height: 88px;
   }
 
   .card {
