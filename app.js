@@ -867,135 +867,170 @@
     }
   }
 
-  // --- Master + Weekly Checklist & Unified Pixel-Art Cream-Soda Glass ---
+  // --- Master + Weekly Checklist & Faithful 50x66 Pixel-Art Cream-Soda ---
   function renderPixelSoda(pct, track, isComplete) {
     const svg = document.getElementById("pixelSodaSvg");
     if (!svg) return;
 
     const THEME_SODA = {
-      fire_mgr: { dark: "#ff5c8a", mid: "#ff8fb1", light: "#ffc2d4", ear: "#ffffff", bang: "#ffffff", face: "#ffffff", nose: "#334155" },
-      elec_craft: { dark: "#0284c7", mid: "#38bdf8", light: "#bae6fd", ear: "#7dd3fc", bang: "#7dd3fc", face: "#ffffff", nose: "#334155" },
-      elec_eng: { dark: "#ca8a04", mid: "#facc15", light: "#fef08a", ear: "#fef08a", bang: "#fef08a", face: "#fef9c3", nose: "#334155" },
-      fire_eng: { dark: "#4d7c0f", mid: "#84cc16", light: "#d9f99d", ear: "#d6b89c", bang: "#e8d5c4", face: "#f5ebe0", nose: "#334155" },
+      fire_mgr: { dark: "#ff4d88", mid: "#ff80ab", light: "#ffc2d6", ear: "#ffffff", bang: "#ffffff", face: "#ffffff", nose: "#2c3e55" },
+      elec_craft: { dark: "#0284c7", mid: "#38bdf8", light: "#a5f3fc", ear: "#60a5c8", bang: "#60a5c8", face: "#ffffff", nose: "#2c3e55" },
+      elec_eng: { dark: "#ca8a04", mid: "#facc15", light: "#fef08a", ear: "#fef08a", bang: "#fef08a", face: "#fef9c3", nose: "#2c3e55" },
+      fire_eng: { dark: "#4d7c0f", mid: "#84cc16", light: "#d9f99d", ear: "#d6b89c", bang: "#e8d5c4", face: "#f5ebe0", nose: "#2c3e55" },
       beauty: { dark: "#7c3aed", mid: "#a78bfa", light: "#ddd6fe", ear: "#ffffff", bang: "#ffffff", face: "#ffffff", nose: "#7dd3fc" },
     };
     const pal = THEME_SODA[track] || THEME_SODA.fire_mgr;
-    const O = "#2c3e55"; // Pixel outline
+    const O = "#2c3e55";
     const W = "#ffffff";
-    const P = "#fda4af"; // Blush pink
-    const R = "#ef4444"; // Cherry red
-    const C = "#fef3c7"; // Cream / Wafer light
-    const Y = "#fcd34d"; // Wafer gold
+    const P = "#f9a8d4";
+    const R = "#ef4444";
+    const C = "#fef3c7";
+    const Y = "#fde047";
+    const B = "#cbd5e1";
 
     const rects = [];
     const px = (x, y, fill, w = 1, h = 1) =>
       rects.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" />`);
 
-    // 1. Pixel Glass Cup (y: 19..44)
-    // Top rim
-    px(9, 19, O, 18, 1);
-    px(9, 20, W, 18, 1);
-    // Glass interior rows (y: 21..37)
-    const rowBounds = [
-      [8, 27], [8, 27], [8, 27], [8, 27], [9, 26], [9, 26], [9, 26], [9, 26],
-      [9, 26], [10, 25], [10, 25], [10, 25], [11, 24], [11, 24], [12, 23], [13, 22], [14, 21]
-    ];
-    const fillStartY = Math.round(38 - (pct / 100) * 17);
+    // 1. Pixel Cream-Soda Parfait Glass (50x66 grid, glass rows y: 27..63)
+    // Rim (y: 27..29)
+    px(11, 27, O, 28, 1);
+    px(10, 28, O); px(11, 28, W, 28, 1); px(39, 28, O);
+    px(11, 29, O, 28, 1);
 
-    rowBounds.forEach(([lx, rx], idx) => {
-      const y = 21 + idx;
+    // Glass body interior (y: 30..53)
+    const bodyRows = [
+      [11, 38], [11, 38], [11, 38], [11, 38], [11, 38], [12, 37],
+      [12, 37], [12, 37], [12, 37], [12, 37], [13, 36], [13, 36],
+      [13, 36], [14, 35], [14, 35], [15, 34], [15, 34], [16, 33],
+      [16, 33], [17, 32], [18, 31], [19, 30], [20, 29], [21, 28]
+    ];
+    const fillStartY = Math.round(54 - (pct / 100) * 24);
+
+    bodyRows.forEach(([lx, rx], idx) => {
+      const y = 30 + idx;
       px(lx - 1, y, O);
       px(rx + 1, y, O);
       for (let x = lx; x <= rx; x++) {
         if (y >= fillStartY) {
-          // Soda gradient + pixel highlight
           let col = pal.mid;
-          if (y <= fillStartY + 1 || (x >= lx + 1 && x <= lx + 2 && y < 34)) col = pal.light;
-          if (y >= 33 || x >= rx - 2) col = pal.dark;
+          // Left diagonal shimmer & bright highlight like reference
+          if (x <= lx + 2) col = pal.light;
+          else if (x >= rx - 2 || y >= 48) col = pal.dark;
+          else if (x + y >= 62 && x + y <= 67) col = pal.light;
           px(x, y, col);
         } else {
-          px(x, y, "rgba(255,255,255,0.72)");
+          px(x, y, "rgba(255,255,255,0.78)");
         }
       }
-    });
-
-    // Floating pixel sparkles inside filled soda
-    const sparkles = [
-      [13, 26], [22, 25], [17, 29], [12, 32], [21, 33], [16, 35]
-    ];
-    sparkles.forEach(([sx, sy]) => {
-      if (sy >= fillStartY + 1) px(sx, sy, W);
-    });
-
-    // Glass bottom & stem & base (y: 38..44)
-    px(14, 38, O, 8, 1);
-    px(16, 39, O); px(17, 39, W, 2, 1); px(19, 39, O);
-    px(16, 40, O); px(17, 40, pal.light, 2, 1); px(19, 40, O);
-    px(16, 41, O); px(17, 41, W, 2, 1); px(19, 41, O);
-    px(13, 42, O, 10, 1);
-    px(11, 43, O); px(12, 43, W, 12, 1); px(24, 43, O);
-    px(11, 44, O, 14, 1);
-
-    // 2. 100% Complete Pixel Character + Cherry + Wafers + Straw (y: 1..20)
-    if (isComplete) {
-      // Wafers on left
-      for (let i = 0; i < 6; i++) {
-        px(4 + Math.floor(i / 2), 11 + i, O);
-        px(5 + Math.floor(i / 2), 11 + i, i % 2 === 0 ? Y : C, 2, 1);
+      // Left glass highlight stripe
+      if (y >= fillStartY && y < 48) {
+        px(lx + 1, y, W);
       }
-      // Striped straw on right
-      px(27, 7, O, 3, 1);
-      px(26, 8, P, 2, 1); px(28, 8, O);
-      px(26, 9, W, 2, 1);
-      px(25, 10, P, 2, 1);
-      px(25, 11, W, 2, 1);
-      px(28, 7, P); px(30, 8, O); px(30, 9, P); px(30, 10, W);
+    });
 
-      // Cherry & cream on top (y: 1..6)
-      px(17, 1, O, 2, 1);
-      px(16, 2, O); px(17, 2, R, 2, 1); px(19, 2, O);
-      px(16, 3, O); px(17, 3, R, 2, 1); px(19, 3, O);
-      px(15, 4, O); px(16, 4, C, 4, 1); px(20, 4, O);
-      px(14, 5, O); px(15, 5, W, 6, 1); px(21, 5, O);
+    // Cross '+' sparkles inside soda
+    const plusSparkles = [[31, 37], [21, 43], [30, 46], [23, 50]];
+    plusSparkles.forEach(([sx, sy]) => {
+      if (sy >= fillStartY + 2) {
+        px(sx, sy, W);
+        px(sx - 1, sy, pal.light); px(sx + 1, sy, pal.light);
+        px(sx, sy - 1, pal.light); px(sx, sy + 1, pal.light);
+      }
+    });
 
-      // Character Ears (y: 5..9)
+    // Stem & Base (y: 54..63)
+    px(21, 54, O, 8, 1);
+    px(23, 55, O); px(24, 55, B, 2, 1); px(26, 55, O);
+    px(23, 56, O); px(24, 56, W, 2, 1); px(26, 56, O);
+    px(23, 57, O); px(24, 57, pal.light, 2, 1); px(26, 57, O);
+    px(23, 58, O); px(24, 58, W, 2, 1); px(26, 58, O);
+    px(21, 59, O, 8, 1);
+    px(17, 60, O, 4, 1); px(21, 60, W, 8, 1); px(29, 60, O, 4, 1);
+    px(16, 61, O); px(17, 61, W, 16, 1); px(33, 61, O);
+    px(16, 62, O, 18, 1);
+
+    // 2. 100% Complete Topper: Wafers + Straw + Cherry + Crisp Character (y: 1..27)
+    if (isComplete) {
+      // 2 Crispy Wafers on left (x: 3..11, y: 12..25)
+      for (let i = 0; i < 10; i++) {
+        const wy = 14 + i;
+        const wx = 4 + Math.floor(i / 2);
+        px(wx, wy, O);
+        px(wx + 1, wy, (i + wx) % 2 === 0 ? Y : C, 3, 1);
+        px(wx + 4, wy, O);
+      }
+      px(4, 13, O, 4, 1);
+
+      // Candy Striped Straw on right (x: 37..46, y: 7..17)
+      px(40, 7, O, 5, 1);
+      px(39, 8, O); px(40, 8, P, 2, 1); px(42, 8, W, 2, 1); px(44, 8, P); px(45, 8, O);
+      px(38, 9, O); px(39, 9, W, 2, 1); px(41, 9, P, 2, 1); px(45, 9, O);
+      px(37, 10, O); px(38, 10, P, 2, 1); px(40, 10, O); px(44, 10, W); px(45, 10, P); px(46, 10, O);
+      px(37, 11, O); px(38, 11, W, 2, 1); px(40, 11, O);
+      px(37, 12, O); px(38, 12, P, 2, 1); px(40, 12, O);
+
+      // Cherry & Cream Hat (x: 21..28, y: 1..9)
+      px(24, 1, O, 2, 1);
+      px(23, 2, O); px(24, 2, R, 2, 1); px(26, 2, O);
+      px(22, 3, O); px(23, 3, R, 4, 1); px(27, 3, O);
+      px(22, 4, O); px(23, 4, R, 4, 1); px(27, 4, O);
+      px(21, 5, O); px(22, 5, W, 6, 1); px(28, 5, O);
+      px(20, 6, O); px(21, 6, C, 8, 1); px(29, 6, O);
+      px(20, 7, O, 10, 1);
+
+      // Character Ears (y: 6..12)
       if (track === "elec_eng") {
         // Tall Usagi bunny ears
-        px(13, 3, O, 2, 1); px(13, 4, pal.ear, 2, 1); px(13, 5, pal.ear, 2, 1); px(13, 6, pal.ear, 2, 1); px(12, 4, O, 1, 3); px(15, 4, O, 1, 3);
-        px(21, 3, O, 2, 1); px(21, 4, pal.ear, 2, 1); px(21, 5, pal.ear, 2, 1); px(21, 6, pal.ear, 2, 1); px(20, 4, O, 1, 3); px(23, 4, O, 1, 3);
+        for (let y = 3; y <= 10; y++) {
+          px(17, y, O); px(18, y, pal.ear, 2, 1); px(20, y, O);
+          px(29, y, O); px(30, y, pal.ear, 2, 1); px(32, y, O);
+        }
+        px(18, 2, O, 2, 1); px(30, 2, O, 2, 1);
       } else {
-        // Rounded/Pointed ears for Chiikawa / Hachiware / Rakko / Momonga
-        px(11, 6, O, 3, 1); px(10, 7, O); px(11, 7, pal.ear, 3, 1); px(14, 7, O);
-        px(22, 6, O, 3, 1); px(21, 7, O); px(22, 7, pal.ear, 3, 1); px(25, 7, O);
+        // Left & Right Ears (Chiikawa round, Hachiware pointed, Momonga fluffy, Rakko small)
+        px(13, 8, O, 4, 1); px(12, 9, O); px(13, 9, pal.ear, 4, 1); px(17, 9, O);
+        px(11, 10, O); px(12, 10, pal.ear, 6, 1); px(18, 10, O);
+        px(11, 11, O); px(12, 11, pal.ear, 7, 1);
+
+        px(33, 8, O, 4, 1); px(32, 9, O); px(33, 9, pal.ear, 4, 1); px(37, 9, O);
+        px(31, 10, O); px(32, 10, pal.ear, 6, 1); px(38, 10, O);
+        px(31, 11, pal.ear, 7, 1); px(38, 11, O);
       }
 
-      // Character Head (y: 8..19, x: 9..26)
-      px(12, 8, O, 12, 1);
-      for (let y = 9; y <= 18; y++) {
-        const lx = y === 9 || y === 18 ? 10 : 9;
-        const rx = y === 9 || y === 18 ? 25 : 26;
+      // Character Head (y: 10..26, x: 11..38)
+      px(17, 10, O, 16, 1);
+      for (let y = 11; y <= 26; y++) {
+        let lx = 11, rx = 38;
+        if (y === 11 || y === 26) { lx = 13; rx = 36; }
+        else if (y === 12 || y === 25) { lx = 12; rx = 37; }
         px(lx - 1, y, O);
         px(rx + 1, y, O);
         for (let x = lx; x <= rx; x++) {
           let fc = pal.face;
-          if (y <= 11 && track === "elec_craft") fc = pal.bang;
-          if (y === 10 && track === "elec_craft" && (x === 17 || x === 18)) fc = pal.bang;
+          if (track === "elec_craft") {
+            if (y <= 14) fc = pal.bang;
+            if (y === 15 && (x <= 18 || x >= 31)) fc = pal.bang;
+            if (y === 14 && (x >= 23 && x <= 26)) fc = pal.face; // V-parting bangs
+          }
           px(x, y, fc);
         }
       }
-      // Hachiware V bangs
-      if (track === "elec_craft") {
-        px(14, 12, pal.bang, 2, 1); px(20, 12, pal.bang, 2, 1);
-      }
-      // Eyes, Blush, Nose/Mouth
-      px(13, 13, O, 2, 2);
-      px(21, 13, O, 2, 2);
-      px(13, 13, W); px(21, 13, W); // Eye shine
-      px(11, 15, P, 2, 2);
-      px(23, 15, P, 2, 2);
-      px(17, 15, pal.nose, 2, 1);
-      px(16, 16, O); px(17, 16, P, 2, 1); px(19, 16, O);
-      px(17, 17, O, 2, 1);
+
+      // Eyebrow dots
+      px(19, 16, O); px(30, 16, O);
+      // Big 3x3 shiny pixel eyes
+      px(17, 18, O, 3, 3); px(17, 18, W);
+      px(30, 18, O, 3, 3); px(30, 18, W);
+      // Pink blush (4x2)
+      px(13, 21, P, 4, 2);
+      px(33, 21, P, 4, 2);
+      // Nose & cute pixel mouth
+      px(24, 20, pal.nose, 2, 1);
+      px(23, 21, O); px(26, 21, O);
+      px(24, 22, P, 2, 1);
+      px(23, 22, O); px(26, 22, O);
+      px(24, 23, O, 2, 1);
     }
 
     svg.innerHTML = rects.join("");
