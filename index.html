@@ -6,7 +6,7 @@
   <title>치이카와 합격 학습 허브 | 전기·소방</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
-  <link rel="stylesheet" href="styles.css?v=20261208c" />
+  <link rel="stylesheet" href="styles.css?v=20261208d" />
 </head>
 <body>
   <!-- Chiikawa Background Layer -->
@@ -288,34 +288,50 @@
               </div>
 
               <div class="char-jar-wrap" id="charJarWrap">
-                <svg class="char-jar-svg" id="charJarSvg" viewBox="0 0 200 220" aria-label="캐릭터 모양 반짝이 물약 게이지">
+                <!-- 100% Complete Character Topper (sits on rim of glass) -->
+                <div class="soda-topper hidden" id="sodaTopper">
+                  <div class="soda-cherry" aria-hidden="true">🍒</div>
+                  <div class="soda-cream" aria-hidden="true"></div>
+                  <img id="sodaTopperImg" src="assets/profile-fire-mgr.png" alt="완성 캐릭터" class="soda-topper-img" />
+                </div>
+
+                <svg class="char-jar-svg" id="charJarSvg" viewBox="0 0 200 230" aria-label="크림소다 유리잔 게이지">
                   <defs>
-                    <clipPath id="charBottleClip">
-                      <path id="charBottleClipPath" d="" />
+                    <clipPath id="sodaGlassClip">
+                      <path d="M 52 62 C 56 96, 42 122, 46 146 C 50 172, 74 182, 100 182 C 126 182, 150 172, 154 146 C 158 122, 144 96, 148 62 Z" />
                     </clipPath>
                     <linearGradient id="potionGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.72" />
+                      <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.62" />
                       <stop offset="100%" stop-color="var(--primary)" stop-opacity="0.98" />
                     </linearGradient>
                   </defs>
-                  <path id="charBottleBg" class="bottle-bg" d="" />
-                  <g clip-path="url(#charBottleClip)">
-                    <rect id="jarLiquidRect" x="0" y="210" width="200" height="0" fill="url(#potionGrad)" class="potion-rect" />
-                    <ellipse id="jarWaveEllipse" cx="100" cy="210" rx="95" ry="7" fill="rgba(255,255,255,0.45)" class="potion-wave" />
+
+                  <!-- Stem & Base -->
+                  <path d="M 92 181 L 92 206 C 72 208, 66 216, 100 216 C 134 216, 128 208, 108 206 L 108 181 Z" fill="rgba(255,255,255,0.85)" stroke="#6b5b6b" stroke-width="3" stroke-linejoin="round" />
+
+                  <!-- Glass Cup Background -->
+                  <path class="bottle-bg" d="M 52 62 C 56 96, 42 122, 46 146 C 50 172, 74 182, 100 182 C 126 182, 150 172, 154 146 C 158 122, 144 96, 148 62 Z" />
+
+                  <!-- Clipped Sparkling Soda Liquid -->
+                  <g clip-path="url(#sodaGlassClip)">
+                    <rect id="jarLiquidRect" x="0" y="182" width="200" height="0" fill="url(#potionGrad)" class="potion-rect" />
+                    <ellipse id="jarWaveEllipse" cx="100" cy="182" rx="60" ry="6" fill="rgba(255,255,255,0.55)" class="potion-wave" />
                     <g id="jarSparkles" class="potion-sparkles">
-                      <text x="58" y="175" font-size="13" fill="#fff">✦</text>
-                      <text x="132" y="160" font-size="11" fill="#fff">★</text>
-                      <text x="95" y="140" font-size="14" fill="#fff">✦</text>
-                      <text x="68" y="115" font-size="10" fill="#fff">✧</text>
-                      <text x="128" y="105" font-size="13" fill="#fff">✦</text>
-                      <circle cx="82" cy="182" r="3.5" fill="rgba(255,255,255,0.65)" />
-                      <circle cx="118" cy="172" r="2.8" fill="rgba(255,255,255,0.65)" />
-                      <circle cx="104" cy="150" r="3" fill="rgba(255,255,255,0.55)" />
+                      <text x="64" y="158" font-size="13" fill="#fff">★</text>
+                      <text x="122" y="144" font-size="11" fill="#fff">☆</text>
+                      <text x="92" y="122" font-size="13" fill="#fff">✦</text>
+                      <text x="72" y="98" font-size="10" fill="#fff">★</text>
+                      <text x="124" y="102" font-size="12" fill="#fff">✧</text>
+                      <circle cx="80" cy="166" r="4" fill="rgba(255,255,255,0.65)" />
+                      <circle cx="116" cy="156" r="3" fill="rgba(255,255,255,0.65)" />
+                      <circle cx="102" cy="136" r="3.5" fill="rgba(255,255,255,0.55)" />
                     </g>
                   </g>
-                  <path d="M52 108 Q44 138 54 168" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="5" stroke-linecap="round" />
-                  <path id="charBottleOutline" class="bottle-outline" d="" />
-                  <rect id="jarCork" x="80" y="12" width="40" height="14" rx="5" fill="#e6b88a" stroke="#4a3b3b" stroke-width="3" />
+
+                  <!-- Glass Highlight & Rim -->
+                  <path d="M 56 105 Q 50 135 58 158" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="5" stroke-linecap="round" />
+                  <path class="bottle-outline" d="M 52 62 C 56 96, 42 122, 46 146 C 50 172, 74 182, 100 182 C 126 182, 150 172, 154 146 C 158 122, 144 96, 148 62" />
+                  <ellipse cx="100" cy="62" rx="48" ry="8" fill="rgba(255,255,255,0.55)" stroke="#6b5b6b" stroke-width="3" />
                 </svg>
 
                 <div class="jar-percent-overlay">
@@ -553,6 +569,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261208c"></script>
+  <script src="app.js?v=20261208d"></script>
 </body>
 </html>

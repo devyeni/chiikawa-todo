@@ -867,7 +867,7 @@
     }
   }
 
-  // --- Master + Weekly Checklist & Character-Shaped Sparkling Potion Jar ---
+  // --- Master + Weekly Checklist & Cream-Soda Glass Progress ---
   function renderProgressJar() {
     const cfg = CHARACTER_CONFIG[activeTrack] || CHARACTER_CONFIG.fire_mgr;
     const stages = state.stages.filter((s) => s.track === activeTrack);
@@ -877,16 +877,10 @@
     const pct = totalCount === 0 ? 0 : Math.round((doneCount / totalCount) * 100);
     const isComplete = totalCount > 0 && pct === 100;
 
-    // Update character bottle silhouette path
-    ["charBottleClipPath", "charBottleBg", "charBottleOutline"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) el.setAttribute("d", cfg.bottlePath);
-    });
-
-    // Animate potion height inside bottle (y: 206 -> 26, height: 0 -> 180)
-    const maxH = 180;
+    // Animate cream-soda liquid inside glass (y: 182 -> 62, height: 0 -> 120)
+    const maxH = 120;
     const fillH = Math.round((pct / 100) * maxH);
-    const liquidY = 206 - fillH;
+    const liquidY = 182 - fillH;
     const rectEl = document.getElementById("jarLiquidRect");
     const waveEl = document.getElementById("jarWaveEllipse");
     if (rectEl) {
@@ -900,10 +894,17 @@
 
     const wrapEl = document.getElementById("charJarWrap");
     const completeBadge = document.getElementById("jarCompleteBadge");
+    const topperEl = document.getElementById("sodaTopper");
+    const topperImg = document.getElementById("sodaTopperImg");
+    if (topperImg && TRACK_PROFILES[activeTrack]) {
+      topperImg.src = TRACK_PROFILES[activeTrack];
+      topperImg.alt = `${cfg.name} 완성!`;
+    }
     wrapEl?.classList.toggle("is-complete", isComplete);
     completeBadge?.classList.toggle("hidden", !isComplete);
+    topperEl?.classList.toggle("hidden", !isComplete);
 
-    document.getElementById("jarTrackBadge").textContent = `${cfg.name} 물약 게이지`;
+    document.getElementById("jarTrackBadge").textContent = `${cfg.name} 소다 게이지`;
     document.getElementById("jarPercentText").textContent = `${pct}%`;
     document.getElementById("jarCountText").textContent = `${doneCount} / ${totalCount} 완료`;
 
