@@ -867,213 +867,7 @@
     }
   }
 
-  // --- Master + Weekly Checklist & Faithful 50x66 Pixel-Art Cream-Soda ---
-  function renderPixelSoda(pct, track, isComplete) {
-    const svg = document.getElementById("pixelSodaSvg");
-    if (!svg) return;
-
-    const THEME_SODA = {
-      fire_mgr: { dark: "#ff4d88", mid: "#ff80ab", light: "#ffc2d6", ear: "#ffffff", bang: "#ffffff", face: "#ffffff", nose: "#2c3e55" },
-      elec_craft: { dark: "#0284c7", mid: "#38bdf8", light: "#a5f3fc", ear: "#60a5c8", bang: "#60a5c8", face: "#ffffff", nose: "#2c3e55" },
-      elec_eng: { dark: "#ca8a04", mid: "#facc15", light: "#fef08a", ear: "#fef08a", bang: "#fef08a", face: "#fef9c3", nose: "#2c3e55" },
-      fire_eng: { dark: "#4d7c0f", mid: "#84cc16", light: "#d9f99d", ear: "#d6b89c", bang: "#e8d5c4", face: "#f5ebe0", nose: "#2c3e55" },
-      beauty: { dark: "#7c3aed", mid: "#a78bfa", light: "#ddd6fe", ear: "#ffffff", bang: "#ffffff", face: "#ffffff", nose: "#7dd3fc" },
-    };
-    const pal = THEME_SODA[track] || THEME_SODA.fire_mgr;
-    const O = "#2c3e55";
-    const W = "#ffffff";
-    const P = "#f9a8d4";
-    const R = "#ef4444";
-    const C = "#fef3c7";
-    const Y = "#fde047";
-    const B = "#cbd5e1";
-
-    const rects = [];
-    const px = (x, y, fill, w = 1, h = 1) =>
-      rects.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" />`);
-
-    // 1. Pixel Cream-Soda Parfait Glass (50x66 grid, glass rows y: 27..63)
-    // Rim (y: 27..29)
-    px(11, 27, O, 28, 1);
-    px(10, 28, O); px(11, 28, W, 28, 1); px(39, 28, O);
-    px(11, 29, O, 28, 1);
-
-    // Glass body interior (y: 30..53)
-    const bodyRows = [
-      [11, 38], [11, 38], [11, 38], [11, 38], [11, 38], [12, 37],
-      [12, 37], [12, 37], [12, 37], [12, 37], [13, 36], [13, 36],
-      [13, 36], [14, 35], [14, 35], [15, 34], [15, 34], [16, 33],
-      [16, 33], [17, 32], [18, 31], [19, 30], [20, 29], [21, 28]
-    ];
-    const fillStartY = Math.round(54 - (pct / 100) * 24);
-
-    bodyRows.forEach(([lx, rx], idx) => {
-      const y = 30 + idx;
-      px(lx - 1, y, O);
-      px(rx + 1, y, O);
-      for (let x = lx; x <= rx; x++) {
-        if (y >= fillStartY) {
-          let col = pal.mid;
-          // Left diagonal shimmer & bright highlight like reference
-          if (x <= lx + 2) col = pal.light;
-          else if (x >= rx - 2 || y >= 48) col = pal.dark;
-          else if (x + y >= 62 && x + y <= 67) col = pal.light;
-          px(x, y, col);
-        } else {
-          px(x, y, "rgba(255,255,255,0.78)");
-        }
-      }
-      // Left glass highlight stripe
-      if (y >= fillStartY && y < 48) {
-        px(lx + 1, y, W);
-      }
-    });
-
-    // Cross '+' sparkles inside soda
-    const plusSparkles = [[31, 37], [21, 43], [30, 46], [23, 50]];
-    plusSparkles.forEach(([sx, sy]) => {
-      if (sy >= fillStartY + 2) {
-        px(sx, sy, W);
-        px(sx - 1, sy, pal.light); px(sx + 1, sy, pal.light);
-        px(sx, sy - 1, pal.light); px(sx, sy + 1, pal.light);
-      }
-    });
-
-    // Stem & Base (y: 54..63)
-    px(21, 54, O, 8, 1);
-    px(23, 55, O); px(24, 55, B, 2, 1); px(26, 55, O);
-    px(23, 56, O); px(24, 56, W, 2, 1); px(26, 56, O);
-    px(23, 57, O); px(24, 57, pal.light, 2, 1); px(26, 57, O);
-    px(23, 58, O); px(24, 58, W, 2, 1); px(26, 58, O);
-    px(21, 59, O, 8, 1);
-    px(17, 60, O, 4, 1); px(21, 60, W, 8, 1); px(29, 60, O, 4, 1);
-    px(16, 61, O); px(17, 61, W, 16, 1); px(33, 61, O);
-    px(16, 62, O, 18, 1);
-
-    // 2. 100% Complete Topper: Wafers + Straw + Cherry + Crisp Character (y: 1..27)
-    if (isComplete) {
-      // 2 Crispy Wafers on left (x: 3..11, y: 12..25)
-      for (let i = 0; i < 10; i++) {
-        const wy = 14 + i;
-        const wx = 4 + Math.floor(i / 2);
-        px(wx, wy, O);
-        px(wx + 1, wy, (i + wx) % 2 === 0 ? Y : C, 3, 1);
-        px(wx + 4, wy, O);
-      }
-      px(4, 13, O, 4, 1);
-
-      // Candy Striped Straw on right (x: 37..46, y: 7..17)
-      px(40, 7, O, 5, 1);
-      px(39, 8, O); px(40, 8, P, 2, 1); px(42, 8, W, 2, 1); px(44, 8, P); px(45, 8, O);
-      px(38, 9, O); px(39, 9, W, 2, 1); px(41, 9, P, 2, 1); px(45, 9, O);
-      px(37, 10, O); px(38, 10, P, 2, 1); px(40, 10, O); px(44, 10, W); px(45, 10, P); px(46, 10, O);
-      px(37, 11, O); px(38, 11, W, 2, 1); px(40, 11, O);
-      px(37, 12, O); px(38, 12, P, 2, 1); px(40, 12, O);
-
-      // Cherry & Cream Hat (x: 21..28, y: 1..9)
-      px(24, 1, O, 2, 1);
-      px(23, 2, O); px(24, 2, R, 2, 1); px(26, 2, O);
-      px(22, 3, O); px(23, 3, R, 4, 1); px(27, 3, O);
-      px(22, 4, O); px(23, 4, R, 4, 1); px(27, 4, O);
-      px(21, 5, O); px(22, 5, W, 6, 1); px(28, 5, O);
-      px(20, 6, O); px(21, 6, C, 8, 1); px(29, 6, O);
-      px(20, 7, O, 10, 1);
-
-      // Character Ears (y: 2..11)
-      if (track === "elec_eng") {
-        // Usagi: close-together tall bunny ears with pink inner stripe
-        for (let y = 3; y <= 10; y++) {
-          px(20, y, O); px(21, y, pal.ear); px(22, y, P); px(23, y, pal.ear); px(24, y, O);
-          px(26, y, O); px(27, y, pal.ear); px(28, y, P); px(29, y, pal.ear); px(30, y, O);
-        }
-        px(21, 2, O, 3, 1); px(27, 2, O, 3, 1);
-      } else if (track === "fire_mgr") {
-        // Chiikawa: two tiny round bear ears
-        px(16, 8, O, 3, 1); px(15, 9, O); px(16, 9, W, 3, 1); px(19, 9, O); px(15, 10, O); px(16, 10, W, 3, 1);
-        px(31, 8, O, 3, 1); px(30, 9, O); px(31, 9, W, 3, 1); px(34, 9, O); px(31, 10, W, 3, 1); px(34, 10, O);
-      } else if (track === "fire_eng") {
-        // Rakko: small dark-brown side ears
-        px(10, 14, O, 3, 2); px(37, 14, O, 3, 2);
-      } else if (track === "beauty") {
-        // Momonga: big round ears with sky-blue inner
-        px(12, 7, O, 5, 1); px(11, 8, O); px(12, 8, W); px(13, 8, "#bae6fd", 3, 2); px(16, 8, W); px(17, 8, O);
-        px(11, 9, O); px(12, 9, W); px(16, 9, W); px(17, 9, O);
-        px(33, 7, O, 5, 1); px(32, 8, O); px(33, 8, W); px(34, 8, "#bae6fd", 3, 2); px(37, 8, W); px(38, 8, O);
-        px(32, 9, O); px(33, 9, W); px(37, 9, W); px(38, 9, O);
-      } else {
-        // Hachiware: pointed sky-blue cat ears
-        px(14, 7, O, 2, 1); px(13, 8, O); px(14, 8, pal.ear, 3, 1); px(17, 8, O);
-        px(12, 9, O); px(13, 9, pal.ear, 5, 1); px(18, 9, O);
-        px(11, 10, O); px(12, 10, pal.ear, 7, 1);
-        px(34, 7, O, 2, 1); px(33, 8, O); px(34, 8, pal.ear, 3, 1); px(37, 8, O);
-        px(32, 9, O); px(33, 9, pal.ear, 5, 1); px(38, 9, O);
-        px(31, 10, pal.ear, 7, 1); px(38, 10, O);
-      }
-
-      // Character Head (y: 10..26, x: 11..38)
-      if (track === "fire_eng") {
-        // Rakko dotted spiky outline
-        for (let x = 18; x <= 32; x += 3) px(x, 10, O);
-      } else {
-        px(17, 10, O, 16, 1);
-      }
-      for (let y = 11; y <= 26; y++) {
-        let lx = 11, rx = 38;
-        if (y === 11 || y === 26) { lx = 13; rx = 36; }
-        else if (y === 12 || y === 25) { lx = 12; rx = 37; }
-        if (track !== "fire_eng" || y % 2 === 1) {
-          px(lx - 1, y, O);
-          px(rx + 1, y, O);
-        }
-        for (let x = lx; x <= rx; x++) {
-          let fc = pal.face;
-          if (track === "elec_craft") {
-            if (y <= 14) fc = pal.bang;
-            if (y === 15 && (x <= 18 || x >= 31)) fc = pal.bang;
-            if (y === 14 && (x >= 23 && x <= 26)) fc = pal.face;
-          }
-          px(x, y, fc);
-        }
-      }
-
-      // Track-specific face details
-      if (track === "elec_eng") {
-        // Usagi arched eyebrows
-        px(16, 15, O, 3, 1); px(15, 16, O); px(19, 16, O);
-        px(31, 15, O, 3, 1); px(30, 16, O); px(34, 16, O);
-      } else if (track === "fire_mgr") {
-        // Chiikawa horizontal brows
-        px(18, 16, O, 3, 1); px(29, 16, O, 3, 1);
-      } else if (track === "fire_eng") {
-        // Rakko X scar + brows
-        const S = "#a68b6b";
-        px(14, 13, S); px(16, 13, S); px(15, 14, S); px(14, 15, S); px(16, 15, S);
-        px(19, 16, O, 2, 1); px(29, 16, O, 2, 1);
-      } else {
-        px(19, 16, O); px(30, 16, O);
-      }
-
-      // Big 3x3 shiny pixel eyes
-      px(17, 18, O, 3, 3); px(17, 18, W);
-      px(30, 18, O, 3, 3); px(30, 18, W);
-      // Pink blush (4x2)
-      px(13, 21, P, 4, 2);
-      px(33, 21, P, 4, 2);
-      // Nose & cute pixel mouth
-      if (track === "beauty") {
-        px(23, 19, "#bae6fd", 4, 2); // Momonga sky-blue nose
-      } else {
-        px(24, 20, pal.nose, 2, 1);
-      }
-      px(23, 21, O); px(26, 21, O);
-      px(24, 22, P, 2, 1);
-      px(23, 22, O); px(26, 22, O);
-      px(24, 23, O, 2, 1);
-    }
-
-    svg.innerHTML = rects.join("");
-  }
-
+  // --- Master + Weekly Checklist & Cream-Soda Glass + Profile Strawberry Topper ---
   function renderProgressJar() {
     const cfg = CHARACTER_CONFIG[activeTrack] || CHARACTER_CONFIG.fire_mgr;
     const stages = state.stages.filter((s) => s.track === activeTrack);
@@ -1083,12 +877,32 @@
     const pct = totalCount === 0 ? 0 : Math.round((doneCount / totalCount) * 100);
     const isComplete = totalCount > 0 && pct === 100;
 
-    renderPixelSoda(pct, activeTrack, isComplete);
+    // Fill soda liquid inside glass (y: 182 -> 62, height: 0 -> 120)
+    const maxH = 120;
+    const fillH = Math.round((pct / 100) * maxH);
+    const liquidY = 182 - fillH;
+    const rectEl = document.getElementById("jarLiquidRect");
+    const waveEl = document.getElementById("jarWaveEllipse");
+    if (rectEl) {
+      rectEl.setAttribute("y", String(liquidY));
+      rectEl.setAttribute("height", String(fillH));
+    }
+    if (waveEl) {
+      waveEl.setAttribute("cy", String(liquidY));
+      waveEl.style.opacity = pct > 0 && pct < 100 ? "1" : "0";
+    }
 
     const wrapEl = document.getElementById("charJarWrap");
     const completeBadge = document.getElementById("jarCompleteBadge");
+    const topperEl = document.getElementById("sodaTopper");
+    const topperImg = document.getElementById("sodaTopperImg");
+    if (topperImg && TRACK_PROFILES[activeTrack]) {
+      topperImg.src = TRACK_PROFILES[activeTrack];
+      topperImg.alt = `${cfg.name} 완성!`;
+    }
     wrapEl?.classList.toggle("is-complete", isComplete);
     completeBadge?.classList.toggle("hidden", !isComplete);
+    topperEl?.classList.toggle("hidden", !isComplete);
 
     document.getElementById("jarTrackBadge").textContent = `${cfg.name} 소다 게이지`;
     document.getElementById("jarPercentText").textContent = `${pct}%`;
