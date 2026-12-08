@@ -289,6 +289,9 @@
   let activeTrack = "fire_mgr";
   let checklistView = "week"; // "week" | "all"
   let editingLogId = null;
+  let dashCalOffset = 0;
+  let beautyWeightOffset = 0;
+  let beautyMealOffset = 0;
 
   let timerDurationSec = 25 * 60;
   let timerRemainingSec = 25 * 60;
@@ -426,15 +429,22 @@
     if (labelEl) labelEl.textContent = TRACK_LABELS[track];
 
     const isBeauty = track === "beauty";
-    document.getElementById("navTabDash").textContent = isBeauty ? "🏠 다이어트 대시보드" : "🏠 대시보드";
-    document.getElementById("navTabCheck").textContent = isBeauty ? "⚖️ 체중 트래킹" : "📝 학습 체크리스트";
-    document.getElementById("navTabNotes").textContent = isBeauty ? "🥗 식단" : "📒 요약·오답노트";
-    document.getElementById("navTabTimer").textContent = isBeauty ? "🏃 운동" : "⏰ 타이머·로그";
+    document.getElementById("navTabDash").textContent = isBeauty ? "🏠 다이어트" : "🏠 대시보드";
+    document.getElementById("navTabCheck").textContent = isBeauty ? "⚖️ 체중" : "📝 학습 체크";
+    const notesTabBtn = document.getElementById("navTabNotes");
+    notesTabBtn.textContent = "🥗 식단";
+    notesTabBtn.classList.toggle("hidden", !isBeauty);
+    document.getElementById("navTabTimer").textContent = isBeauty ? "🏃 운동" : "⏰ 타이머";
+
+    if (!isBeauty && document.getElementById("tab-notes").classList.contains("active")) {
+      document.querySelectorAll(".nav-tab").forEach((t) => t.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      document.getElementById("navTabDash").classList.add("active");
+      document.getElementById("tab-dashboard").classList.add("active");
+    }
 
     document.getElementById("checklist-study-view").classList.toggle("hidden", isBeauty);
     document.getElementById("checklist-beauty-view").classList.toggle("hidden", !isBeauty);
-    document.getElementById("notes-study-view").classList.toggle("hidden", isBeauty);
-    document.getElementById("notes-beauty-view").classList.toggle("hidden", !isBeauty);
     document.getElementById("timer-study-view").classList.toggle("hidden", isBeauty);
     document.getElementById("timer-beauty-view").classList.toggle("hidden", !isBeauty);
 
@@ -457,7 +467,6 @@
 
       renderDashboard();
       renderWeeklyChecklist();
-      renderNotes();
       renderLogs();
       if (activeTrack === "beauty") {
         renderBeautyWeight();
@@ -718,10 +727,18 @@
       : `<span class="legend-item"><i class="dot dot-today"></i>오늘 (아직 등록된 일정 없음)</span>`;
 
     const wrap = document.getElementById("calendarsWrap");
-    const months = [
-      { year: 2026, month: 11, label: "2026년 12월" },
-      { year: 2027, month: 0, label: "2027년 1월" },
-    ];
+    const baseDate = new Date(2026, 11 + dashCalOffset, 1);
+    const months = [{ year: baseDate.getFullYear(), month: baseDate.getMonth(), label: `${baseDate.getFullYear()}년 ${baseDate.getMonth() + 1}월` }];
+
+    const isMobile = window.innerWidth <= 768;
+    if (!isMobile) {
+      const nextDate = new Date(baseDate.getFullYear(), baseDate.getMonth() + 1, 1);
+      months.push({ year: nextDate.getFullYear(), month: nextDate.getMonth(), label: `${nextDate.getFullYear()}년 ${nextDate.getMonth() + 1}월` });
+    }
+    const labelEl = document.getElementById("dashCalMonthLabel");
+    if (labelEl) {
+      labelEl.textContent = isMobile ? months[0].label : `${months[0].label} ~ ${months[1].label}`;
+    }
     const dows = ["일", "월", "화", "수", "목", "금", "토"];
 
     wrap.innerHTML = months
@@ -1407,10 +1424,11 @@
   // --- Beauty: Weight Tracking, Diet Calories, Weekly Workouts ---
   let selectedWorkoutType = "유산소";
 
-  function renderMonthDataCalendar(containerId, valueMap, suffix = "") {
+  function renderMonthDataCalendar(containerId, valueMap, suffix = "", monthOffset = 0) {
     const now = new Date();
-    const year = now.getFullYear();
-    const month = now.getMonth();
+    const targetMonth = new Date(now.getFullYear(), now.getMonth() + monthOffset, 1);
+    const year = targetMonth.getFullYear();
+    const month = targetMonth.getMonth();
     const todayStr = toLocalDateStr(now);
     const firstDay = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -1505,8 +1523,9 @@
     const logs = [...state.beauty.weightLogs].sort((a, b) => a.date.localeCompare(b.date));
     const map = new Map(logs.map((l) => [l.date, Number(l.kg).toFixed(1)]));
     const now = new Date();
-    document.getElementById("weightCalTitle").textContent = `📅 ${now.getFullYear()}년 ${now.getMonth() + 1}월 공복 체중 캘린더`;
-    renderMonthDataCalendar("weightCalendarGrid", map, "kg");
+    const viewDate = new Date(now.getFullYear(), now.getMonth() + beautyWeightOffset, 1);
+    document.getElementById("weightCalTitle").textContent = `📅 ${viewDate.getFullYear()}년 ${viewDate.getMonth() + 1}월 체중`;
+    renderMonthDataCalendar("weightCalendarGrid", map, "kg", beautyWeightOffset);
 
     const avg = logs.length ? (logs.reduce((s, l) => s + Number(l.kg), 0) / logs.length).toFixed(1) : "-";
     document.getElementById("weightAvgLabel").textContent = `평균 ${avg} kg`;
@@ -1540,8 +1559,9 @@
     const meals = [...state.beauty.meals].sort((a, b) => a.date.localeCompare(b.date));
     const map = new Map(meals.map((m) => [m.date, `${m.totalKcal}`]));
     const now = new Date();
-    document.getElementById("mealCalTitle").textContent = `📅 ${now.getFullYear()}년 ${now.getMonth() + 1}월 칼로리 캘린더`;
-    renderMonthDataCalendar("mealCalendarGrid", map, " kcal");
+    const viewDate = new Date(now.getFullYear(), now.getMonth() + beautyMealOffset, 1);
+    document.getElementById("mealCalTitle").textContent = `📅 ${viewDate.getFullYear()}년 ${viewDate.getMonth() + 1}월 칼로리`;
+    renderMonthDataCalendar("mealCalendarGrid", map, " kcal", beautyMealOffset);
 
     const avg = meals.length ? Math.round(meals.reduce((s, m) => s + Number(m.totalKcal || 0), 0) / meals.length) : "-";
     document.getElementById("mealAvgLabel").textContent = `일평균 ${avg === "-" ? "-" : avg.toLocaleString()} kcal`;
@@ -1775,7 +1795,6 @@
           saveState();
           renderDashboard();
           renderWeeklyChecklist();
-          renderNotes();
           renderLogs();
           alert("학습 데이터를 성공적으로 복원했습니다.");
         } catch {
@@ -1787,6 +1806,34 @@
     });
   }
 
+  function initCalendarNav() {
+    document.getElementById("dashCalPrev").addEventListener("click", () => {
+      dashCalOffset -= 1;
+      renderCalendars(toLocalDateStr());
+    });
+    document.getElementById("dashCalNext").addEventListener("click", () => {
+      dashCalOffset += 1;
+      renderCalendars(toLocalDateStr());
+    });
+    document.getElementById("weightCalPrev").addEventListener("click", () => {
+      beautyWeightOffset -= 1;
+      renderBeautyWeight();
+    });
+    document.getElementById("weightCalNext").addEventListener("click", () => {
+      beautyWeightOffset += 1;
+      renderBeautyWeight();
+    });
+    document.getElementById("mealCalPrev").addEventListener("click", () => {
+      beautyMealOffset -= 1;
+      renderBeautyMeals();
+    });
+    document.getElementById("mealCalNext").addEventListener("click", () => {
+      beautyMealOffset += 1;
+      renderBeautyMeals();
+    });
+    window.addEventListener("resize", () => renderCalendars(toLocalDateStr()));
+  }
+
   // --- Init ---
   initTheme();
   applyTrackTheme(activeTrack);
@@ -1794,15 +1841,14 @@
   initTabs();
   initSidebarTracks();
   initTargetDates();
+  initCalendarNav();
   initWeeklyChecklist();
-  initNotes();
   initTimerAndLogs();
   initBeautyFeatures();
   initBackup();
 
   renderDashboard();
   renderWeeklyChecklist();
-  renderNotes();
   renderLogs();
   renderBeautyWeight();
   renderBeautyMeals();
